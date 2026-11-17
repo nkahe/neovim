@@ -87,7 +87,7 @@ end, {
 })
 
 vim.keymap.set("n", "yp", "<CMD>Cppath %<CR>", { desc = "Yank file path" })
-vim.keymap.set("n", "<leader>fy", "<CMD>Cppath %<CR>", { desc = "Yank file path" })
+vim.keymap.set("n", "<leader>yp", "<CMD>Cppath %<CR>", { desc = "Absolute path" })
 
 -- Yank current file path relative to project root.
 create_cmd("YankProjectPath", function()
@@ -112,9 +112,11 @@ create_cmd("YankProjectPath", function()
 
   vim.fn.setreg("+", rel)
   print("Yanked: " .. rel)
-end, { desc = "Yank current file path relative to project root" })
+end, { desc = "Yank path relative to project root" })
 
-vim.keymap.set("n", "<leader>fY", "<CMD>YankProjectPath<CR>", { desc = "Yank file path from root" })
+vim.keymap.set("n", "<leader>yr", "<CMD>YankProjectPath<CR>",
+  { desc = "Path relative to project root" }
+)
 
 
 -- Change cwd to match current buffer's directory

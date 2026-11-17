@@ -25,6 +25,7 @@ return {
         { "<leader>T",  group = "Tables" },
         { "<leader>s",  group = "Search" },
         { "<leader>t",  group = "Terminal" },
+        { "<leader>y",  group = "Yank" },
         { "<leader>q",  group = "Quit" },
         { "<leader>u",  group = "UI" },
         { "<leader>x",  group = "Diagnostics/Quickfix" },

@@ -41,7 +41,7 @@ map('n', '[p', '<Cmd>exe "put! " . v:register<CR>', { desc = 'Paste Above' })
 map('n', ']p', '<Cmd>exe "put "  . v:register<CR>', { desc = 'Paste Below' })
 
 -- Yank file name to clipboard
-vim.keymap.set("n", "<leader>fN", function()
+vim.keymap.set("n", "<leader>yf", function()
   local filename = vim.fn.expand("%:t")
   if filename == "" then
     vim.notify("No file associated with this buffer", vim.log.levels.ERROR)
@@ -49,7 +49,7 @@ vim.keymap.set("n", "<leader>fN", function()
   end
   vim.fn.setreg("+", filename)
   vim.notify("Yanked filename: " .. filename)
-end, { desc = "Yank file name" })
+end, { desc = "File name" })
 
 -- For GUI only is in section at end part of file.
 
