@@ -2,6 +2,13 @@
 
 -- if true then return {} end
 return {
+
+  { "zbirenbaum/copilot.lua",
+    dependencies = {
+      "copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality
+    },
+  },
+
   -- Forked from wsdjeg/ctrlg.nvim to better suit with narrower notifications.
   -- https://github.com/wsdjeg/ctrlg.nvim
   -- Paths need to be in this format.

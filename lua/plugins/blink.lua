@@ -4,12 +4,15 @@
 return {
   'saghen/blink.cmp',
   enabled = true,
-  -- optional: provides snippets for the snippet source
+  -- enabled = function()
+  --   return vim.bo.filetype ~= "copilot-chat"
+  -- end,
   dependencies = {
     -- 'rafamadriz/friendly-snippets'
     'Kaiser-Yang/blink-cmp-avante',
+    "pxwg/blink-cmp-copilot-chat",
   },
-  -- use a release tag to download pre-built binaries
+  -- use a release tag to download pre-built binaries. v1 version.
   version = '1.*',
   -- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
   -- build = 'cargo build --release',
@@ -25,6 +28,7 @@ return {
       -- 'super-tab' for mappings similar to vscode (tab to accept)
       -- 'enter' for enter to accept
       -- 'none' for no mappings
+      preset = "super-tab",
       --
       -- All presets have the following mappings:
       -- C-space: Open menu or open docs if already open
@@ -34,7 +38,6 @@ return {
       --
       -- See :h blink-cmp-config-keymap for defining your own keymap
       -- Gave error for some reason, so mappings are set manually below.
-      preset = "super-tab",
       -- ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
       -- ['<C-e>'] = { 'hide', 'fallback' },
       -- -- From blink documentation.
@@ -65,7 +68,7 @@ return {
       -- Adjusts spacing to ensure icons are aligned
       nerd_font_variant = 'mono'
     },
- 
+
     -- Show the documentation popup automatically.
     completion = {
       menu = {
@@ -102,14 +105,28 @@ return {
     -- elsewhere in your config, without redefining it, due to `opts_extend`
     sources = {
       default = { 'avante', 'lsp', 'path', 'snippets', 'buffer' },
-        providers = {
+      per_filetype = {
+        -- Add the copilot-chat source for relevant filetype
+        ["copilot-chat"] = { "copilot_c" },
+      },
+      providers = {
         avante = {
           module = 'blink-cmp-avante',
           name = 'Avante',
           opts = {
-              -- options for blink-cmp-avante
+            -- options for blink-cmp-avante
           }
-        }
+        },
+        copilot_c = {
+          name = "CopilotChat",
+          module = "blink-cmp-copilot-chat",
+        },
+        path = {
+          -- Path sources triggered by "/" interfere with CopilotChat commands
+          enabled = function()
+            return vim.bo.filetype ~= "copilot-chat"
+          end,
+        },
       },
     },
 

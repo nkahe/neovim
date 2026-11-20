@@ -42,7 +42,7 @@ Other:
 - [nvim-mini/mini.nvim: Library of 40+ independent Lua modules improving Neovim experience with minimal effort](https://github.com/nvim-mini/mini.nvim)
 - UI: BufferLine, Lualine, Which-Key, Trouble, Noice, Nvim-web-devicons.
 - File management: [FylerOrg/fyler.nvim: edit file system like a buffer with tree view](https://github.com/FylerOrg/fyler.nvim)
-- AI: [Avante: Use your Neovim like using Cursor AI IDE](https://github.com/avante-corp/avante.nvim).
+- AI: CodeCompanion, [Avante: Use your Neovim like using Cursor AI IDE](https://github.com/avante-corp/avante.nvim), Copilot, Copilot-chat
 - LSP and completion: Nvim-lspconfig, Blink, Lazydev, Mason.
 - Formatter: Conform
 - Treesitter code parsing: nvim-treesitter, nvim-treesitter-textobjects, ts-comments.
