@@ -1,4 +1,3 @@
-
 -- Performant, batteries-included completion plugin
 -- https://github.com/Saghen/blink.cmp
 return {
@@ -9,20 +8,19 @@ return {
   -- end,
   dependencies = {
     -- 'rafamadriz/friendly-snippets'
+    'saghen/blink.lib',
     'Kaiser-Yang/blink-cmp-avante',
     "pxwg/blink-cmp-copilot-chat",
   },
-  -- use a release tag to download pre-built binaries. v1 version.
-  version = '1.*',
-  -- AND/OR build from source, requires nightly: https://rust-lang.github.io/rustup/concepts/channels.html#working-with-nightly-rust
-  -- build = 'cargo build --release',
-  -- If you use nix, you can build from source using latest nightly rust with:
-  -- build = 'nix run .#build-plugin',
+  build = function()
+    -- build the fuzzy matcher, optionally add a timeout to `pwait(timeout_ms)`
+    -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
+    require('blink.cmp').build():pwait()
+  end,
   event = { "InsertEnter", "CmdlineEnter" },
   ---@module 'blink.cmp'
   ---@type blink.cmp.Config
   opts = {
-
     keymap = {
       -- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
       -- 'super-tab' for mappings similar to vscode (tab to accept)
@@ -40,7 +38,6 @@ return {
       -- Gave error for some reason, so mappings are set manually below.
       -- ['<C-space>'] = { 'show', 'show_documentation', 'hide_documentation' },
       -- ['<C-e>'] = { 'hide', 'fallback' },
-      -- -- From blink documentation.
       -- ['<Tab>'] = {
       --   function(cmp)
       --     if cmp.snippet_active() then return cmp.accept()
@@ -72,12 +69,6 @@ return {
     -- Show the documentation popup automatically.
     completion = {
       menu = {
-        -- accept = {
-        --   -- experimental auto-brackets support
-        --   auto_brackets = {
-        --     enabled = true,
-        --   },
-        -- },
       -- Enables Treesitter-powered syntax highlighting inside the completion
       -- menu, using the LSP’s filetype as the source.
         draw = {
@@ -151,11 +142,9 @@ return {
     },
 
     -- (Default) Rust fuzzy matcher for typo resistance and significantly better performance
-    -- You may use a lua implementation instead by using `implementation = "lua"` or fallback to the lua implementation,
-    -- when the Rust fuzzy matcher is not available, by using `implementation = "prefer_rust"`
-    --
+    -- You may use a lua implementation instead by using `implementation = "lua"`
     -- See the fuzzy documentation for more information
-    fuzzy = { implementation = "prefer_rust_with_warning" }
+    fuzzy = { implementation = "rust" }
   },
   opts_extend = { "sources.default" },
 
