@@ -48,7 +48,7 @@ end
 return {
   "yetone/avante.nvim",
   -- if you want to build from source then do `make BUILD_FROM_SOURCE=true`
-  enabled = true,
+  enabled = false,
   build = vim.fn.has("win32") ~= 0
       and "powershell -ExecutionPolicy Bypass -File Build.ps1 -BuildFromSource false"
       or "make BUILD_FROM_SOURCE=true",

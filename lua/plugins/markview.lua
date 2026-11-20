@@ -7,7 +7,16 @@ return  {
   -- dependencies = { "saghen/blink.cmp" },
   init = function()
     vim.api.nvim_create_autocmd("FileType", {
-      pattern = { "markdown","norg", "rmd", "org", "vimwiki", "Avante" },
+      pattern = {
+        "markdown.Avante",
+        "codecompanion",
+        "codecompanion_chat_input",
+        "markdown",
+        "norg",
+        "org",
+        "rmd",
+        "vimwiki",
+      },
       callback = function(event)
         -- NOTE: "toggle" with lowercase t.
         vim.keymap.set("n", "\\m", ("<cmd>Markview toggle<CR>"), {
@@ -20,10 +29,18 @@ return  {
     })
   end,
   opts = {
-    -- Add Avante.
     preview = {
-      filetypes = { "markdown", "norg", "rmd", "org", "vimwiki", "Avante" },
-      ignorebuftypes = {},
+        "markdown.Avante",
+      filetypes = {
+        "codecompanion",
+        "codecompanion_chat_input",
+        "markdown",
+        "norg",
+        "org",
+        "rmd",
+        "vimwiki",
+      },
+      ignore_buftypes = {},
       modes = { "n", "i", "c" },       -- where preview is active
       hybrid_modes = { "n", "i" },     -- where cursor-area is unrendered
       linewise_hybrid_mode = true,
