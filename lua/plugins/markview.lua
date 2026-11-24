@@ -40,7 +40,9 @@ return  {
         "rmd",
         "vimwiki",
       },
-      ignore_buftypes = {},
+      -- Disable previews in LSP hover window/Completion etc. windows which
+      -- are fixed sizes and get mangled.
+      ignore_buftypes = { "nofile" },
       modes = { "n", "i", "c" },       -- where preview is active
       hybrid_modes = { "n", "i" },     -- where cursor-area is unrendered
       linewise_hybrid_mode = true,
