@@ -27,6 +27,12 @@ else
   require("config.autocmds-lazyvim")
   require("config.autocmds")
   require("config.commands")
+  -- require("config.ui2")
+  require("config.lsp_hover").setup({
+    ["^lua_ls"] = {
+      border_hl = "Special"
+    }
+  });
   require("plugins.local.breeze").setup()
 
   -- Start server so can open files in terminal with Neovim without having to open
