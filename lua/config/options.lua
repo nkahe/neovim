@@ -1,4 +1,3 @@
-
 -- Built-in Neovim behavior
 -- stylua: ignore start
 -- The next part (until `-- stylua: ignore end`) is aligned manually for easier
@@ -204,15 +203,16 @@ local diagnostic_opts = {
   -- Show all diagnostics as underline (Show messages with `<Leader>cd`)
   underline = { severity = { min = 'HINT', max = 'ERROR' } },
 
-  -- Show more details immediately for errors on the current line.
+  -- Don't update diagnostics when typing
+  update_in_insert = false,
+
+  -- Show more details  underneath the line as virtual lines.
   virtual_lines = false,
+
   virtual_text = {
     current_line = true,
     severity = { min = 'ERROR', max = 'ERROR' },
   },
-
-  -- Don't update diagnostics when typing
-  update_in_insert = false,
 }
 
 -- Defer startup for speed.
