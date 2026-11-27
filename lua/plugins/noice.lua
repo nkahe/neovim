@@ -1,6 +1,6 @@
 return {
   "folke/noice.nvim",
-  enabled = true,
+  enabled = false,
   event = "VeryLazy",
   dependencies = {
     -- if you lazy-load any plugin below, make sure to add proper `module="..."` entries
@@ -49,6 +49,14 @@ return {
           -- "Search hit bottom" type of warnings.
           event = "msg_show",
           kind = "wmsg",
+        },
+        opts = { skip = true },
+      },
+      {
+        filter = {
+          event = "lsp",
+          kind = "progress",
+          find = "loading workspace",
         },
         opts = { skip = true },
       },

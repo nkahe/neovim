@@ -103,17 +103,6 @@ return {
       "stylua",
     }
 
-    -- If using mini.completion instead of Blink.
-    -- capabilities = function()
-    --   local MiniCompletion = require("mini.completion")
-    --   return MiniCompletion.get_lsp_capabilities()
-    -- end
-
-    -- local MiniCompletion = require("mini.completion")
-    -- local capabilities = MiniCompletion.get_lsp_capabilities()
-
-    local blink_capabilities = require('blink.cmp').get_lsp_capabilities()
-
     local servers_to_install = vim.tbl_filter(
       function(key)
         local t = opts.servers[key]
@@ -130,6 +119,16 @@ return {
       ensure_installed = ensure_installed,
       auto_update = true
     })
+
+    -- If using mini.completion instead of Blink.
+    -- capabilities = function()
+    --   local MiniCompletion = require("mini.completion")
+    --   return MiniCompletion.get_lsp_capabilities()
+    -- end
+
+    -- local MiniCompletion = require("mini.completion")
+    -- local capabilities = MiniCompletion.get_lsp_capabilities()
+    local blink_capabilities = require('blink.cmp').get_lsp_capabilities()
 
     -- Set global capabilities for all LSP servers
     vim.lsp.config("*", { capabilities = blink_capabilities, })

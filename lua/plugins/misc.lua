@@ -228,7 +228,8 @@ return {
   -- limited support sudo in Windows - https://github.com/lambdalisue/vim-suda
   { 'lambdalisue/vim-suda', cmd = { 'SudaRead', 'SudaWrite' } },
 
-  { "phrmendes/todotxt.nvim",
+  {
+    "phrmendes/todotxt.nvim",
     opts = {
       todotxt = vim.env.HOME .. "/.todo/todo.txt",
       donetxt = vim.env.HOME .. "/.todo/done.txt",
