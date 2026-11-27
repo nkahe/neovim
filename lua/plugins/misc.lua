@@ -260,16 +260,19 @@ return {
 
   -- Wraps long lines virtually at a specific column.
   -- https://github.com/rickhowe/wrapwidth
+  -- Forked plugin to ignore tables.
+  -- Wrapped column is set in ftplugin file markdown.lua
   {
     "nkahe/wrapwidth",
+    -- "rickhowe/wrapwidth",
     -- name = "wrapwidth",
-    -- dir = vim.fn.stdpath("config") .. "/lua/plugins/local/wrapwidth",
     enabled = true,
-    ft = { "markdown", "txt" }
+    ft = { "markdown", "text" }
   },
 
   -- Adds a diff option when Vim finds a swap file.
   -- https://github.com/chrisbra/Recover.vim
   -- Not made with Lua so config func is needed.
   { "chrisbra/Recover.vim", config = function() end }
+
 }
