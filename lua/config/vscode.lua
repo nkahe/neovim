@@ -87,15 +87,16 @@ vim.keymap.set("n", "<leader>,", "<leader>ff",
     vim.fn.VSCodeCall("workbench.action.navigateRight")
   end, { desc = "Focus Right Split" })
 
+  -- Add for alt + h/l?
   -- Map H to switch to the previous tab (VSCode editor)
-  vim.keymap.set("n", "H", function()
-    vim.fn.VSCodeCall("workbench.action.previousEditor")
-  end, { desc = "Previous Tab" })
+  -- vim.keymap.set("n", "H", function()
+  --   vim.fn.VSCodeCall("workbench.action.previousEditor")
+  -- end, { desc = "Previous Tab" })
 
   -- Map L to switch to the next tab (VSCode editor)
-  vim.keymap.set("n", "L", function()
-    vim.fn.VSCodeCall("workbench.action.nextEditor")
-  end, { desc = "Next Tab" })
+  -- vim.keymap.set("n", "L", function()
+  --   vim.fn.VSCodeCall("workbench.action.nextEditor")
+  -- end, { desc = "Next Tab" })
 
 -- Plugins with VSCode-specific configs. Enabled plugins are defined in lazy.lua.
 return {
