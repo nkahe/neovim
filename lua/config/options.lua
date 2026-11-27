@@ -147,7 +147,7 @@ vim.o.listchars = 'extends:…,nbsp:␣,precedes:…,tab:» '
 
 -- Built-in completion
 vim.o.complete    = '.,w,b,kspell'                  -- Use less sources
-vim.o.completeopt = 'menuone,noselect,fuzzy,nosort' -- Use custom behavior
+vim.o.completeopt = 'menuone,noselect,fuzzy,nosort,popup' -- Use custom behavior
 
 vim.o.guifont = "JetBrains Mono:h12"
 -- vim.o.guifont = "FiraCode Nerd Font Mono:h12"
