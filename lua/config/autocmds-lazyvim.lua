@@ -46,14 +46,12 @@ vim.api.nvim_create_autocmd("BufReadPost", {
 })
 
 -- close some filetypes with <q>.
--- Add Fugitive.
 vim.api.nvim_create_autocmd("FileType", {
   group = augroup("close_with_q"),
   pattern = {
     "PlenaryTestPopup",
     "checkhealth",
     "dbout",
-    "fugitive",
     "gitsigns-blame",
     "grug-far",
     "help",
@@ -66,6 +64,9 @@ vim.api.nvim_create_autocmd("FileType", {
     "spectre_panel",
     "startuptime",
     "tsplayground",
+    -- Added
+    "fugitive",
+    "messages" -- For custom command to show messages in buffer.
   },
   callback = function(event)
     vim.bo[event.buf].buflisted = false

@@ -2,7 +2,7 @@
 
 local create_cmd = vim.api.nvim_create_user_command
 
--- Expand alias when command line starts with that.
+-- Expand aliases when command line starts with them.
 local function cabbrev(alias, expansion)
   vim.cmd(string.format(
     [[cnoreabbrev <expr> %s ((getcmdtype() == ':' && getcmdline() ==# '%s') ? '%s' : '%s')]],
@@ -124,6 +124,17 @@ create_cmd('Cdb', function()
   vim.cmd('cd ' .. vim.fn.expand('%:p:h'))
   vim.cmd('pwd')
 end, { desc = "Change cwd to match current buffer's directory" })
+
+
+vim.api.nvim_create_user_command("Messages", function()
+  local messages = vim.api.nvim_exec2("messages", { output = true }).output
+  vim.cmd("new")
+  vim.api.nvim_buf_set_lines(0, 0, -1, false, vim.split(messages, "\n"))
+  vim.bo.buftype = "nofile"
+  vim.bo.bufhidden = "wipe"
+  vim.bo.swapfile = false
+  vim.bo.filetype = "messages"
+end, { desc = "Show messages in a buffer"})
 
 
 -- Create a command :RecoverDiff to compare recovered buffer vs original file
