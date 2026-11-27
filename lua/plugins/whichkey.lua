@@ -48,12 +48,15 @@ return {
         },
 
         -- better descriptions. gx is mapped to mini.operators exchange.
+        { "gr", desc = "LSP references/rename" },
         { "gra", desc = "Code action" },
         { "grn", desc = "Rename" },
         { "grx", desc = "Run Codelens"  },
         { "gx",  desc = "Open file/URI" },  -- Shorter desc
         { "g,",  desc = "Go to newer position in change list" },
         { "g;",  desc = "Go to older position in change list" },
+        { "grx", desc = "Run Codelens"  },
+        { "g<",  desc = "Recent messages" }, -- if ui2 enabled
         -- Hide non-interesting keys.
         { "<Up>",    hidden = true },
         { "<Down>",  hidden = true },
