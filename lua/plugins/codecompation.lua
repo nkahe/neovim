@@ -15,9 +15,7 @@ return {
             defaults = {
               auth_method = "chat-gpt", -- Can be "api-key" or "chat-gpt"
             },
-            -- env = {
-            --   OPENAI_API_KEY = "my-api-key",
-            -- },
+            -- env = { OPENAI_API_KEY = "my-api-key" },
           })
         end,
       },
@@ -31,9 +29,15 @@ return {
     interactions = {
       chat = {
         adapter = {
-          name = "codex",
-          model = "auto"
+          name = "copilot",
+          -- Setting model to "auto" didn't work.
+          model = "gpt-4.1"
+          -- model = "gpt-4o"
         },
+        -- adapter = {
+        --   name = "codex",
+        --   model = "auto"
+        -- },
         -- adapter = {
         --   name = "ollama",
         --   model = "qwen2.5:7b-instruct", -- "codex", "gemini_cli", "opencode", "claude_code"
