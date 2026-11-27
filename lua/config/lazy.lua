@@ -55,7 +55,7 @@ require("lazy").setup({
   -- colorscheme that will be used when installing plugins. Colorscheme enabled
   -- in it's settings.
   -- Using base46 so this isn't needed.
-  -- install = { colorscheme = { "oceanic-next" } },
+  install = { colorscheme = { "neoceanic" } },
   -- Automatically check for plugin updates
   checker = { enabled = false },
   change_detection = { enabled = not vim.g.vscode },
