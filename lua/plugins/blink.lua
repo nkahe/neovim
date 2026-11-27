@@ -3,9 +3,6 @@
 return {
   'saghen/blink.cmp',
   enabled = true,
-  -- enabled = function()
-  --   return vim.bo.filetype ~= "copilot-chat"
-  -- end,
   dependencies = {
     -- 'rafamadriz/friendly-snippets'
     'saghen/blink.lib',
@@ -14,7 +11,9 @@ return {
   },
   build = function()
     -- build the fuzzy matcher, optionally add a timeout to `pwait(timeout_ms)`
-    -- you can use `gb` in `:Lazy` to rebuild the plugin as needed
+    -- you can use `gb` in `:Lazy` to rebuild the plugin as needed.
+    -- rust and cargo needs to be installed.
+    ---@diagnostic disable-next-line: undefined-field
     require('blink.cmp').build():pwait()
   end,
   event = { "InsertEnter", "CmdlineEnter" },
@@ -98,7 +97,7 @@ return {
       default = { 'avante', 'lsp', 'path', 'snippets', 'buffer' },
       per_filetype = {
         -- Add the copilot-chat source for relevant filetype
-        ["copilot-chat"] = { "copilot_c" },
+        ["copilot-chat"] = { "copilot_c", "buffer" },
       },
       providers = {
         avante = {
@@ -111,6 +110,7 @@ return {
         copilot_c = {
           name = "CopilotChat",
           module = "blink-cmp-copilot-chat",
+          score_offset = 100,
         },
         path = {
           -- Path sources triggered by "/" interfere with CopilotChat commands
