@@ -6,6 +6,7 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-treesitter/nvim-treesitter",
+    "franco-ruggeri/codecompanion-spinner.nvim",
   },
   opts = {
     adapters = {
@@ -26,6 +27,10 @@ return {
       action_palette = { provider = "snacks" }
     },
 
+    extensions = {
+        spinner = {},
+    },
+
     interactions = {
       chat = {
         adapter = {
@@ -42,6 +47,12 @@ return {
         --   name = "ollama",
         --   model = "qwen2.5:7b-instruct", -- "codex", "gemini_cli", "opencode", "claude_code"
         -- },
+        sessions = {
+          enabled = true,
+          autosave = true,
+          continuous_save = true,
+          save_dir = vim.fs.joinpath(vim.fn.stdpath("data"), "codecompanion", "sessions"),
+        },
         slash_commands = {
           ["file"] = {
             opts = {

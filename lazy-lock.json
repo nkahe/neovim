@@ -8,6 +8,7 @@
   "blink.cmp": { "branch": "main", "commit": "3d3631f641e6e9b60066f269f435d23c524ceeb0" },
   "blink.lib": { "branch": "main", "commit": "fd9a48ebbe6ec30d5dfcc5b42c243941ccdca1aa" },
   "bufferline.nvim": { "branch": "main", "commit": "655133c3b4c3e5e05ec549b9f8cc2894ac6f51b3" },
+  "codecompanion-spinner.nvim": { "branch": "main", "commit": "eae7abc8ba13d2e13605a601c8508c759f20bfc8" },
   "codecompanion.nvim": { "branch": "main", "commit": "0ba3b39a9c21ae1d6e93bb3e1c39aeaad3fadf12" },
   "codediff.nvim": { "branch": "main", "commit": "eee54e78e6f152a6eb03b090e95f7576c96a5ad9" },
   "conform.nvim": { "branch": "master", "commit": "016802de402556da54c36bd7359b441266b01cdd" },
