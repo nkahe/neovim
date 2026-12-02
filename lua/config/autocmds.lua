@@ -266,14 +266,6 @@ vim.api.nvim_create_autocmd("FileType", {
   end,
 })
 
--- Recognize some file types based on file name.
-vim.filetype.add({
-  group = augroup("set_filetype"),
-  filename = {
-    ["todo.txt"] = "todotxt",
-  },
-})
-
 -- Refresh project tags for selected file types after save.
 vim.api.nvim_create_autocmd("BufWritePost", {
   group = augroup("update_ctags"),

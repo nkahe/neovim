@@ -218,4 +218,19 @@ local diagnostic_opts = {
 -- Defer startup for speed.
 vim.schedule(function() vim.diagnostic.config(diagnostic_opts) end)
 
+local function augroup(name)
+  return vim.api.nvim_create_augroup("Custom_" .. name, { clear = true })
+end
+
+-- Recognize additional file types based on file name.
+vim.filetype.add({
+  group = augroup("set_filetype"),
+  filename = {
+    ["todo.txt"] = "todotxt",
+  },
+  pattern = {
+    [".*rc"] = "dosini",
+  },
+})
+
 -- stylua: ignore end
