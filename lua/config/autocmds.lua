@@ -1,4 +1,25 @@
 
+-- Autocommands in this file:
+--   VimEnter: Set the session-based window title prefix.
+--   WinEnter: Configure terminal behavior; disable colorcolumn in floats;
+--             update cursorline for the active window.
+--   CmdlineLeave: Expand command-line path aliases.
+--   InsertLeave, TextChanged: Autosave modified normal buffers.
+--   BufEnter: Apply diff-mode keymaps.
+--   TermClose: Delete the closed terminal buffer and update the window title.
+--   BufEnter, TermClose: Update the window title.
+--   TermOpen, WinEnter: Set terminal background highlights.
+--   FileType (lua, vim): Add a keymap to source the current file.
+--   BufWritePost (*.vbs, *.zsh): Refresh project tags.
+--   InsertLeave, WinEnter / InsertEnter, WinLeave: Set cursorline by focus.
+--   QuickFixCmdPost: Open quickfix/location lists below.
+--   FileType: Remove comment-related formatoptions.
+--
+-- Commented out:
+--   BufWritePost: Hot-reload config files.
+--   TermOpen, WinEnter: Set terminal buffer name.
+--   InsertEnter, InsertLeave: Toggle relative numbers.
+
 -- Helper to set autogroup with prefix.
 local function augroup(name)
   return vim.api.nvim_create_augroup("Custom_" .. name, { clear = true })
