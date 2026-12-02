@@ -347,6 +347,18 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   end,
 })
 
+-- Don't auto-wrap comments and don't insert comment leader after hitting 'o'.
+-- Do on `FileType` to always override these changes from filetype plugins.
+-- From MiniMax
+vim.api.nvim_create_autocmd({ "FileType" }, {
+  desc = "Proper 'formatoptions'",
+  group = vim.api.nvim_create_augroup("Custom_formatoptions", { clear = true }),
+  pattern = nil,
+  callback = function()
+    vim.cmd('setlocal formatoptions-=c formatoptions-=o')
+  end
+})
+
 -- Disable relative numbers in Insert mode
 -- This bugs: Makes cursor jump in Snacks input fields when mode changes.
 -- vim.api.nvim_create_autocmd("InsertEnter", {
