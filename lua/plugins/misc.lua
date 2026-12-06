@@ -181,10 +181,10 @@ return {
     cmd = "RipSubstitute",
     keys = {
       {
-        "<leader>fS",
+        "<leader>öS",
         function() require("rip-substitute").sub() end,
         mode = { "n", "x" },
-        desc = " rip substitute",
+        desc = " (rip) Substitute",
       },
     },
     opts = {
