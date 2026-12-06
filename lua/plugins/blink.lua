@@ -65,7 +65,6 @@ return {
       nerd_font_variant = 'mono'
     },
 
-    -- Show the documentation popup automatically.
     completion = {
       menu = {
       -- Enables Treesitter-powered syntax highlighting inside the completion

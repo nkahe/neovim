@@ -15,8 +15,8 @@ _G.Config.new_autocmd = function(event, pattern, callback, desc)
 end
 
 -- Source config files.
-require("config.options")
-require("config.lazy")
+require("config.options")  -- Options and misc config.
+require("config.lazy")     -- Lazy.nvim config
 require("config.keymaps")
 require("config.shared-keymaps")
 
@@ -26,7 +26,6 @@ if vim.g.vscode then
   return
 end
 
-require("config.autocmds-lazyvim")
 require("config.autocmds")
 require("config.commands")
 require("config.lsp_hover").setup({

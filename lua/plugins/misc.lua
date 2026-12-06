@@ -3,12 +3,6 @@
 -- if true then return {} end
 return {
 
-  { "zbirenbaum/copilot.lua",
-    dependencies = {
-      "copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality
-    },
-  },
-
   -- Forked from wsdjeg/ctrlg.nvim to better suit with narrower notifications.
   -- https://github.com/wsdjeg/ctrlg.nvim
   -- Paths need to be in this format.
@@ -217,10 +211,10 @@ return {
     opts = { keybindings = {} },
     -- Add terminal mode.
     keys = {
-        {"<C-h>", function()require("kitty-navigator").navigateLeft()end,  desc = "Move left a Split",  mode = {"n", "t", "i"}},
-        {"<C-j>", function()require("kitty-navigator").navigateDown()end,  desc = "Move down a Split",  mode = {"n", "t"}},
-        {"<C-k>", function()require("kitty-navigator").navigateUp()end,    desc = "Move up a Split",    mode = {"n", "t"}},
-        {"<C-l>", function()require("kitty-navigator").navigateRight()end, desc = "Move right a Split", mode = {"n", "t", "i"}},
+      {"<C-h>", function()require("kitty-navigator").navigateLeft()end,  desc = "Move left a Split",  mode = {"n", "t", "i"}},
+      {"<C-j>", function()require("kitty-navigator").navigateDown()end,  desc = "Move down a Split",  mode = {"n", "t"}},
+      {"<C-k>", function()require("kitty-navigator").navigateUp()end,    desc = "Move up a Split",    mode = {"n", "t"}},
+      {"<C-l>", function()require("kitty-navigator").navigateRight()end, desc = "Move right a Split", mode = {"n", "t", "i"}},
     },
   },
 
@@ -230,6 +224,8 @@ return {
 
   {
     "phrmendes/todotxt.nvim",
+    cmd = { "TodoTxt" },
+    keys = { { "öt", "<cmd>TodoTxt<CR>", desc = "TodoTxt", mode = { "n" } }},
     opts = {
       todotxt = vim.env.HOME .. "/.todo/todo.txt",
       donetxt = vim.env.HOME .. "/.todo/done.txt",

@@ -203,6 +203,7 @@ local diagnostic_opts = {
 -- Defer startup for speed.
 vim.schedule(function() vim.diagnostic.config(diagnostic_opts) end)
 
+
 local function augroup(name)
   return vim.api.nvim_create_augroup("Custom_" .. name, { clear = true })
 end
