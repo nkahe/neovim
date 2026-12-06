@@ -1,4 +1,7 @@
 
+-- olimorris/codecompanion.nvim: AI Coding, Vim Style
+-- https://github.com/olimorris/codecompanion.nvim
+
 return {
   "olimorris/codecompanion.nvim",
   enabled = true,
@@ -6,7 +9,13 @@ return {
   dependencies = {
     "nvim-lua/plenary.nvim",
     "nvim-treesitter/nvim-treesitter",
-    "franco-ruggeri/codecompanion-spinner.nvim",
+    "zbirenbaum/copilot.lua",
+    --   dependencies = {
+    --     "copilotlsp-nvim/copilot-lsp", -- (optional) for NES functionality
+    -- },
+
+    -- bugs in Nvim 0.13
+    -- "franco-ruggeri/codecompanion-spinner.nvim",
   },
   opts = {
     adapters = {
@@ -20,26 +29,25 @@ return {
           })
         end,
       },
-
-    },
+    }, -- adapters
 
     display = {
       action_palette = { provider = "snacks" }
     },
-
-    extensions = {
-        spinner = {},
-    },
+    -- extensions = {
+    --     spinner = {},
+    -- },
 
     interactions = {
       chat = {
-        adapter = {
-          name = "copilot",
-          -- Setting model to "auto" didn't work.
-          model = "gpt-4.1"
+          adapter = "copilot_acp",
+          -- Chat works with "copilot" only if "model" is set instead of "auto". Doesn't
+          -- mange to edit files so use ACP instead.
+          -- adapter = "copilot",
+          -- model = "auto"
+          -- model = "gpt-4.1"
           -- model = "gpt-4o"
-        },
-        -- adapter = {
+        -- {
         --   name = "codex",
         --   model = "auto"
         -- },
