@@ -2,85 +2,20 @@
 
 ![Screenshot](images/screenshot.png)
 
-This is my Neovim configuration. It uses [Lazy.nvim](https://github.com/folke/lazy.nvim) as plugin manager. Takes capable Neovim text-editor and extends it to include more modern feature set and look while being fast.
+This is my Neovim configuration. [Neovim](https://neovim.io/) is cross-platform, more modern version of classic Vim text editor. Used for editing text, code and markdown. Configuration adds more modern feature set including things like LSP-completion, AI- and VS Code integration, enhances usability, efficiency, appearance and things that suit my workflow.
 
-Part of the plugin configurations are from [LazyVim](https://www.lazyvim.org) distribution which is mentioned in comments. However, it isn't used as a distribution.
+Plugins are lazy loaded as needed using Lazy.nvim plugin manager. Startup is done under 50 ms. Some configurations are from [LazyVim](https://www.lazyvim.org) distribution which is mentioned in comments. However, it isn't used as a distribution.
 
 ## Features
 
-Configurations for
-- Key mappings
-- Neovim options
-
-Autocommands (code executed at certain events):
-- Config files hot-reloading
-- Custom terminal background color.
-- Neovim CLI option to select session during startup.
-- Dynamic window titles based on used config or session.
-- Auto-close exiting terminal shells.
-- Auto-open location list after search.
-- Command mode path aliases.
-- Change Obsidian.nvim vault automatically based on working directory.
-
-User commands
-- Clear oldfiles.
-- Copy file path to clipboard.
-- Trim trailing whitespace.
-- Set window title prefix.
-- Split window vertically at set width.
-
-Plugins:
-- Plugins are lazy loaded if possible to keep startup speed <50ms.
-Custom:
-- Neoceanic - Colorscheme based on NvChad/base46's Oceanic Next.
-- Terminal color scheme using KDE Breeze theme colors.
-- Dynamic terminal title for Yakuake terminal.
-- Toggle window to center floating position.
-Other:
-- Plugin manager: Lazy.nvim
-- [folke/snacks.nvim: 🍿 A collection of QoL plugins for Neovim](https://github.com/folke/snacks.nvim)
-- [nvim-mini/mini.nvim: Library of 40+ independent Lua modules improving Neovim experience with minimal effort](https://github.com/nvim-mini/mini.nvim)
-- UI: BufferLine, Lualine, Which-Key, Trouble, Noice, Nvim-web-devicons.
-- File management: [FylerOrg/fyler.nvim: edit file system like a buffer with tree view](https://github.com/FylerOrg/fyler.nvim)
-- AI: CodeCompanion, [Avante: Use your Neovim like using Cursor AI IDE](https://github.com/avante-corp/avante.nvim), Copilot, Copilot-chat
-- LSP and completion: Nvim-lspconfig, Blink, Lazydev, Mason.
-- Formatter: Conform
-- Treesitter code parsing: nvim-treesitter, nvim-treesitter-textobjects, ts-comments.
-- Git: Neogit, GitSigns, CodeDiff, Snacks.git
-- Markdown: Markview, Markdown-Plus, Markdown-preview, Wrapwidth.
-- [obsidian-nvim/obsidian.nvim: Obsidian 🤝 Neovim ](https://github.com/obsidian-nvim/obsidian.nvim)
-- Various enhancements: Dial, Flash, Grug-FAR, inc-rename, Nvim-rip-substitute, Recover.vim, Vim-insert-append-single-character, Vim-Suda, ctrl-g.
-- Kitty terminal integration: kitty-navigator.nvim
-
-- Compatible with VSCode when using VSCode Neovim -extension.
-
-## File Structure
-
-    nvim/
-    ├── init.lua                      - Bootstrapping configuration.
-    ├── after
-    │   └── ftplugin                  - Filetype configs.
-    │       ├── filetype1.lua
-    │       └── **
-    └── lua
-        ├── config
-        │   ├── util                  - Utility functions.
-        │   ├── autocmds.lua          - Custom autocommands.
-        │   ├── autocmds-lazyvim.lua  - LazyVim autocommands.
-        │   ├── keymaps.lua           - Key mappings for this config.
-        │   ├── shared-keymaps.lua    - Key mappings shared between different Neovim configs.
-        │   ├── lazy.lua              - Lazy.nvim plugin manager settings.
-        │   ├── options.lua           - Neovim options.
-        │   ├── commands.lua          - User commands used in command mode.
-        │   └── vscode.lua            - Settings used only when running embedded to VSCode.
-        └── plugins
-            ├── local                 - Local custom plugins.
-            │   ├── neoceanic/        - Custom colorscheme.
-            │   ├── **
-            │   ├── spec2.lua
-            ├── spec1.lua             - Lazy.nvim plugin specifications.
-            ├── **
-            └── spec2.lua
+- Neovim options and misc configuration
+- Custom key mappings
+- Autocommands i.e. code executed at certain events
+- User commands
+- Lot of plugin configurations
+- LSP configuration
+- Custom theme and few custom plugins
+- Can be used with VSCode using *VSCode Neovim* -extension
 
 ## Requirements
 
@@ -97,6 +32,113 @@ a terminal or Neovim GUI that support true color and undercurl:
 - kitty (Linux & Macos)
 - alacritty, wezterm, ghostty (Linux, Macos & Windows)
 - iterm2 (Macos)
+
+## File Structure
+
+    nvim/
+    ├── init.lua                      - Bootstrapping configuration
+    ├── after
+    │   └── ftplugin                  - Filetype plugins
+    │       ├── filetype1.lua
+    │       └── **
+    └── lua
+        ├── config
+        │   ├── util                  - Utility functions
+        │   ├── autocmds.lua          - Custom autocommands
+        │   ├── keymaps.lua           - Key mappings for this config.
+        │   ├── shared-keymaps.lua    - Key mappings shared between different Neovim configs.
+        │   ├── lazy.lua              - Lazy.nvim plugin manager settings.
+        │   ├── options.lua           - Neovim options
+        │   ├── commands.lua          - User commands used in command mode.
+        │   └── vscode.lua            - Settings used only when running embedded to VSCode.
+        └── plugins
+            ├── local                 - Local custom plugin
+            │   ├── neoceanic/        - Custom colorscheme
+            │   ├── **
+            │   ├── spec2.lua
+            ├── spec1.lua             - Plugin specifications
+            ├── **
+            └── spec2.lua
+
+
+## Plugins
+
+- Plugin manager: Lazy.nvim
+
+### Collection of plugins
+
+- [folke/snacks.nvim: 🍿 A collection of QoL plugins for Neovim](https://github.com/folke/snacks.nvim)
+- [nvim-mini/mini.nvim: Library of 40+ independent Lua modules improving Neovim experience with minimal effort](https://github.com/nvim-mini/mini.nvim)
+
+### User interface
+
+- Colorscheme: Neoceanic - Custom colorscheme based on NvChad/base46's Oceanic Next.
+- Terminal color scheme using KDE Breeze theme colors for embedded terminal.
+- BufferLine
+- Lualine
+- Nvim-web-devicons
+- Custom-plugin: Toggle window to center floating position
+- Wrapped.nvim
+
+### Editor
+
+- ctrl-g
+- Dial
+- Flash.nvim
+- [FylerOrg/fyler.nvim: edit file system like a buffer with tree view](https://github.com/FylerOrg/fyler.nvim)
+- Grug-FAR
+- Kitty terminal integration: kitty-navigator.nvim
+- Nvim-rip-substitute
+- Recover.vim
+- snacks.picker
+- Trouble
+- Vim-insert-append-single-character
+- Vim-Suda
+- Which-Key
+
+### Syntax parsing
+
+- nvim-treesitter
+- nvim-treesitter-textobjects
+- ts-comments
+
+### LSP completion and linting
+
+- inc-rename.nvim
+- Nvim-lspconfig
+- Blink completion engine
+- Mason.nvim
+- mason-lspconfig.nvim
+- mason-tool-installer.nvim
+
+### Version control
+
+- Neogit -git-client
+- GitSigns
+- CodeDiff
+- Snacks.git
+
+### Coding
+
+- conform formatter
+- lazydev.nvim
+- ts-comments.nvim
+
+### AI
+
+- CodeCompanion
+- Copilot.lua
+- Copilot-chat
+
+### Markdown and notetaking
+
+- Markview
+- Markdown-Plus
+- Markdown-preview
+- [obsidian-nvim/obsidian.nvim](https://github.com/obsidian-nvim/obsidian.nvim)
+- todotxt.nvim
+- Wrapwidth
+- - Dynamic terminal title for Yakuake terminal.
 
 ## License
 
